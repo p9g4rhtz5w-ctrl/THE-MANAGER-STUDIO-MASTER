@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.22)
+project(TheManagerStudioMaster VERSION 1.0.0 LANGUAGES C CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(MSVC)
+  add_compile_options(/utf-8)
+endif()
+include(FetchContent)
+FetchContent_Declare(JUCE GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.4)
+FetchContent_MakeAvailable(JUCE)
+juce_add_plugin(TMSM
+  PRODUCT_NAME "THE MANAGER STUDIO MASTER"
+  COMPANY_NAME "THE MANAGER FACTORY STUDIOS"
+  PLUGIN_MANUFACTURER_CODE Tmfs
+  PLUGIN_CODE Tmsm
+  FORMATS VST3
+  VST3_CATEGORIES Fx Analyzer
+  COPY_PLUGIN_AFTER_BUILD FALSE)
+target_sources(TMSM PRIVATE Source/PluginProcessor.cpp Source/PluginEditor.cpp)
+target_compile_definitions(TMSM PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
+target_link_libraries(TMSM PRIVATE juce::juce_audio_utils juce::juce_dsp
+  PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_lto_flags)
